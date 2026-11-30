@@ -31,7 +31,7 @@ const stages = [
 
 <Page
   title="Buchhaltung in OpenGewerk: GoBD, E-Rechnung, Journal"
-  description="Geplant sind Journal, offene Posten, EÜR, Umsatzsteuer-Voranmeldung und Bilanz. Gebaut sind die Festschreibung nach GoBD und die E-Rechnung im Ausgang."
+  description="Seit 0.10.0 bucht jede Rechnung beim Festschreiben ins Journal, auf SKR03 oder SKR04. Geplant sind offene Posten, EÜR, Voranmeldung und Bilanz."
   breadcrumb="Buchhaltung"
   parent={{ name: 'Handwerkersoftware', path: '/funktionen/' }}
 >
@@ -52,8 +52,11 @@ const stages = [
       <div class="note">
         <h2 class="note-title">Was heute schon steht</h2>
         <p>
-          Von der Buchhaltung selbst ist noch nichts gebaut: kein Journal, keine offenen
-          Posten, kein Abschluss. Von der ersten Stufe stehen Angebot,
+          Seit 0.10.0 vom 30.11.2026 gibt es den Kontenrahmen, SKR03 oder SKR04, und ein
+          Journal in doppelter Buchführung, in das jede Rechnung beim Festschreiben selbst
+          bucht. Eine Buchung bleibt danach, wie sie ist, korrigiert wird mit einem Storno,
+          und der Inhaber schreibt vergangene Monate fest. Offene Posten und Abschluss
+          fehlen noch. Von der ersten Stufe stehen Angebot,
           Auftragsbestätigung, Regiebericht, Abschlags- und Schlussrechnung, die
           Rechnung über mehrere Regieberichte und Storno, als PDF und als E-Rechnung.
           An einer Abschlagsrechnung wird erfasst, was darauf eingegangen ist, und die
