@@ -37,6 +37,18 @@ if (!checkout || !existsSync(join(checkout, 'packages/web/help')) || !['', 'haus
 
 const folders = { guides: 'kurzanleitungen', manual: 'handbuch' };
 
+// The checkout has to be of the application the texts are for: one of the
+// other would replace the help of this one and take out its other texts.
+const expected = application === '' ? 'opengewerk' : `opengewerk-${application}`;
+const named = existsSync(join(checkout, 'package.json'))
+  ? JSON.parse(readFileSync(join(checkout, 'package.json'), 'utf8')).name
+  : undefined;
+
+if (named !== expected) {
+  console.error(`${checkout} ist kein Checkout von ${expected}, sein package.json nennt ${named ?? 'keinen Namen'}.`);
+  process.exit(1);
+}
+
 // Only what really lies in the checkout is copied: no link, to a folder or a
 // file, brings in what stands somewhere else on the machine. A link stops the
 // script before it copies anything.
