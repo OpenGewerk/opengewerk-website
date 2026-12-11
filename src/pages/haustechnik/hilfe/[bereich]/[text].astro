@@ -1,0 +1,32 @@
+---
+import Page from '../../../../layouts/Page.astro';
+import { buildingsChapters, buildingsGuides, type HelpText } from '../../../../hilfe';
+
+export function getStaticPaths() {
+  return [...buildingsGuides, ...buildingsChapters].map((text) => ({
+    params: { bereich: text.folder, text: text.slug },
+    props: { text },
+  }));
+}
+
+const { text } = Astro.props as { text: HelpText };
+const { Content } = text;
+const section = text.folder === 'kurzanleitungen' ? 'Kurzanleitung' : 'Handbuch';
+// The name of the application goes only where the title still fits a search result (#65).
+const long = `${text.title}: ${section} zu OpenGewerk Haustechnik`;
+const pageTitle = long.length <= 60 ? long : `${text.title}: ${section} Haustechnik`;
+---
+
+<Page
+  title={pageTitle}
+  description={text.description}
+  breadcrumb={text.title}
+  parent={{ name: 'Hilfe zur Haustechnik', path: '/haustechnik/hilfe/' }}
+>
+  <section class="section">
+    <div class="wrap measure stack">
+      <Content />
+      <p><a href="/haustechnik/hilfe/">Zur Übersicht der Hilfe</a></p>
+    </div>
+  </section>
+</Page>
