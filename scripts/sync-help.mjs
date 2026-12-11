@@ -1,10 +1,12 @@
 // Copies the quick guides and the manual from a checkout of opengewerk into
-// src/hilfe (#269 of opengewerk). The help ships with the application and is
-// read there without a network; these pages are a copy of the same files for
-// whoever has no instance at hand, so the application is the source and this
-// is run after a change there:
+// src/hilfe (#269 of opengewerk), or from a checkout of opengewerk-haustechnik
+// into src/hilfe-haustechnik (#631 of opengewerk-haustechnik). The help ships
+// with the application and is read there without a network; these pages are
+// a copy of the same files for whoever has no instance at hand, so the
+// application is the source and this is run after a change there:
 //
 //   node scripts/sync-help.mjs ../opengewerk
+//   node scripts/sync-help.mjs ../opengewerk-haustechnik haustechnik
 //
 // Files that are gone there are removed here, and the script names every file
 // it changed.
@@ -22,9 +24,14 @@ import { join, relative, isAbsolute } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const checkout = process.argv[2];
+// Which application the texts are of: the craft software without a second
+// argument, the one for buildings with "haustechnik".
+const application = process.argv[3] ?? '';
 
-if (!checkout || !existsSync(join(checkout, 'packages/web/help'))) {
-  console.error('Aufruf: node scripts/sync-help.mjs <Pfad zu einem Checkout von opengewerk>');
+if (!checkout || !existsSync(join(checkout, 'packages/web/help')) || !['', 'haustechnik'].includes(application)) {
+  console.error(
+    'Aufruf: node scripts/sync-help.mjs <Pfad zu einem Checkout von opengewerk>, oder mit einem Checkout von opengewerk-haustechnik und dahinter haustechnik',
+  );
   process.exit(1);
 }
 
@@ -56,7 +63,7 @@ for (const from of Object.keys(folders)) {
 
 // The texts of this website, wherever the script is called from: anchored at
 // the script, as check-links.mjs anchors its dist.
-const help = fileURLToPath(new URL('../src/hilfe/', import.meta.url));
+const help = fileURLToPath(new URL(application === '' ? '../src/hilfe/' : `../src/hilfe-${application}/`, import.meta.url));
 
 for (const [from, to] of Object.entries(folders)) {
   const source = join(checkout, 'packages/web/help', from);

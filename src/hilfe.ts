@@ -1,6 +1,7 @@
-// The help of the craft software on the website (#269 of opengewerk): the
-// quick guides and the manual, copied from packages/web/help of the
-// application by scripts/sync-help.mjs. The application is the source; these
+// The help of the craft software on the website (#269 of opengewerk), and the
+// one of OpenGewerk Haustechnik (#631 of opengewerk-haustechnik): the quick
+// guides and the manual, copied from packages/web/help of each application
+// by scripts/sync-help.mjs. The application is the source; these
 // pages are for whoever has no instance at hand, before the first one or
 // while one is down.
 import type { MarkdownInstance } from 'astro';
@@ -17,11 +18,19 @@ export interface HelpText {
   readonly Content: Text['Content'];
 }
 
+type Order = Readonly<Record<HelpText['folder'], readonly string[]>>;
+
 /** The order of the application: the core flows of section 8, the chapters as a setup needs them. */
-const order = {
+const order: Order = {
   kurzanleitungen: ['angebot', 'regiebericht-zur-rechnung', 'plantafel', 'protokoll'],
   handbuch: ['installation', 'update', 'sicherung', 'weitere-betriebe'],
-} as const;
+};
+
+/** The order of OpenGewerk Haustechnik, as guideOrder and manualOrder in its help/texts.ts. */
+const buildingsOrder: Order = {
+  kurzanleitungen: ['rundgang', 'bestandsaufnahme', 'pruefung-mit-bericht', 'vom-mangel-zum-auftrag', 'ablesung'],
+  handbuch: ['installation', 'update', 'sicherung', 'betreiber-anlegen', 'signatur'],
+};
 
 /**
  * The first paragraph in plain words, as the application shows it under a
@@ -52,7 +61,7 @@ export function excerpt(text: string, max = DESCRIPTION_MAX): string {
   return `${head.replace(/[\s,;:.]+$/, '')}…`;
 }
 
-function read(folder: HelpText['folder'], found: Record<string, Text>): HelpText[] {
+function read(folder: HelpText['folder'], found: Record<string, Text>, within: Order = order): HelpText[] {
   return Object.entries(found)
     .map(([path, text]) => {
       const slug = path.slice(path.lastIndexOf('/') + 1).replace(/\.md$/, '');
@@ -66,12 +75,12 @@ function read(folder: HelpText['folder'], found: Record<string, Text>): HelpText
       );
       return { folder, slug, title, lead, description: excerpt(lead), Content: text.Content };
     })
-    .sort((one, other) => place(folder, one.slug) - place(folder, other.slug));
+    .sort((one, other) => place(within, folder, one.slug) - place(within, folder, other.slug));
 }
 
 /** Where a text stands in its order; one the order does not name yet comes last. */
-function place(folder: HelpText['folder'], slug: string): number {
-  const at = (order[folder] as readonly string[]).indexOf(slug);
+function place(within: Order, folder: HelpText['folder'], slug: string): number {
+  const at = within[folder].indexOf(slug);
   return at === -1 ? Number.MAX_SAFE_INTEGER : at;
 }
 
@@ -107,7 +116,11 @@ async function holdToSubset(found: Record<string, Text>): Promise<Record<string,
 // The sources as written, checked before any text is loaded as a module:
 // frontmatter can name a layout, and Astro imports that as code while the
 // module of the text loads. A text starts with its title, so nothing can.
-const sources = import.meta.glob<string>('./hilfe/*/*.md', { query: '?raw', import: 'default', eager: true });
+const sources = import.meta.glob<string>(['./hilfe/*/*.md', './hilfe-haustechnik/*/*.md'], {
+  query: '?raw',
+  import: 'default',
+  eager: true,
+});
 for (const [path, source] of Object.entries(sources)) {
   if (!source.startsWith('# ')) {
     throw new Error(`${path}: beginnt nicht mit seinem Titel, davor stünde Frontmatter.`);
@@ -136,4 +149,16 @@ export const guides = read(
 export const chapters = read(
   'handbuch',
   await holdToSubset(await load(import.meta.glob<Text>('./hilfe/handbuch/*.md'))),
+);
+
+/** The help of OpenGewerk Haustechnik, linked at the foot of its sign-in. */
+export const buildingsGuides = read(
+  'kurzanleitungen',
+  await holdToSubset(await load(import.meta.glob<Text>('./hilfe-haustechnik/kurzanleitungen/*.md'))),
+  buildingsOrder,
+);
+export const buildingsChapters = read(
+  'handbuch',
+  await holdToSubset(await load(import.meta.glob<Text>('./hilfe-haustechnik/handbuch/*.md'))),
+  buildingsOrder,
 );
