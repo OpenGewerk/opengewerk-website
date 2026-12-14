@@ -7,3 +7,10 @@
 # than leaving it unanswered, because an unanswered one fails the install.
 allowBuilds:
   esbuild: false
+
+# svgo 4.1.0, the newest, still asks for css-what ^7, and css-what 7.0.0 has
+# three known advisories fixed in 8.1.0 (#74). The site runs no SVG through
+# svgo, its logo and icon sit in public/, so the build does not reach that code
+# either way. Drop this once svgo itself asks for css-what 8.
+overrides:
+  css-what: 8.1.0
