@@ -141,12 +141,12 @@ const areas: Area[] = [
   {
     title: 'Installation und Sicherung',
     state: 'done',
-    detail: 'Start mit einem Befehl, der die Konfiguration selbst ausfüllt, eine Sicherung jede Nacht mit Anzeige im Büro, Rückspielen und Update. Seit der ersten Fassung, 0.1.0, kommt OpenGewerk als Release mit signierten Abbildern für x86_64 und ARM64, seit 0.4.0 auch über Docker Hub. Eine Instanz aus dem Paket auf Linux, die auf 0.9.0 oder neuer läuft, lässt sich in ihrem Bereich auf Knopfdruck auf eine neuere Fassung aktualisieren, mit einer Sicherung vorher und geprüfter Signatur; auf 0.9.0 selbst kommt sie noch von Hand. Die neueste Fassung ist 0.10.0 vom 30.11.2026.',
+    detail: 'Start mit einem Befehl, der die Konfiguration selbst ausfüllt, eine Sicherung jede Nacht mit Anzeige im Büro, Rückspielen und Update. Seit der ersten Fassung, 0.1.0, kommt OpenGewerk als Release mit signierten Abbildern für x86_64 und ARM64, seit 0.4.0 auch über Docker Hub. Eine Instanz aus dem Paket auf Linux, die auf 0.9.0 oder neuer läuft, lässt sich in ihrem Bereich auf Knopfdruck auf eine neuere Fassung aktualisieren, mit einer Sicherung vorher und geprüfter Signatur; auf 0.9.0 selbst kommt sie noch von Hand. Die neueste Fassung ist 0.11.0 vom 10.12.2026.',
   },
   {
     title: 'Buchhaltung',
     state: 'partial',
-    detail: 'Seit 0.10.0 der Kontenrahmen, SKR03 oder SKR04, und das Journal in doppelter Buchführung, in das jede Rechnung beim Festschreiben bucht. Offene Posten, Mahnwesen, EÜR, Umsatzsteuer-Voranmeldung, Anlagenbuchhaltung, Bilanz und GuV folgen.',
+    detail: 'Seit 0.10.0 der Kontenrahmen, SKR03 oder SKR04, und das Journal in doppelter Buchführung, in das jede Rechnung beim Festschreiben bucht. Seit 0.11.0 offene Posten mit Zahlungen und Guthaben, das Mahnwesen mit Verzugszinsen, Zahlungsziel und Skonto je Kunde und die Rechnungskorrektur. EÜR, Umsatzsteuer-Voranmeldung, Anlagenbuchhaltung, Bilanz und GuV folgen.',
   },
 ];
 ---
@@ -313,8 +313,9 @@ const areas: Area[] = [
           <h3>Buchhaltung</h3>
           <p>
             Seit 0.10.0 gibt es ein eigenes Journal in doppelter Buchführung auf SKR03
-            oder SKR04, und jede Rechnung bucht beim Festschreiben selbst. Geplant sind
-            offene Posten, Umsatzsteuer-Voranmeldung und am Ende Bilanz und GuV.
+            oder SKR04, und jede Rechnung bucht beim Festschreiben selbst. Seit 0.11.0
+            kommen offene Posten, Zahlungen und Mahnungen dazu. Geplant sind
+            Umsatzsteuer-Voranmeldung und am Ende Bilanz und GuV.
           </p>
           <p><a href="/buchhaltung/">Zur Buchhaltung</a></p>
         </article>
@@ -334,7 +335,7 @@ const areas: Area[] = [
         caption="Funktionsbereiche der Handwerkersoftware mit ihrem Entwicklungsstand"
       />
       <p class="muted">
-        Stand dieser Seite: 30.11.2026, Fassung 0.10.0. Die Phasen stehen unter{' '}
+        Stand dieser Seite: 14.12.2026, Fassung 0.11.0. Die Phasen stehen unter{' '}
         <a href="/roadmap/">Stand und Fahrplan</a>, die Arbeit selbst liegt offen als{' '}
         <a href={LINKS.repository + '/issues'} rel="noopener">Issues auf GitHub</a>.
       </p>
