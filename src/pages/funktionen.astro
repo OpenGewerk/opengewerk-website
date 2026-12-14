@@ -36,7 +36,7 @@ const areas: Area[] = [
   {
     title: 'Rechnung und E-Rechnung',
     state: 'done',
-    detail: 'Schlussrechnung, kumulierte Abschlagsrechnung und Storno, eine Rechnung über mehrere Regieberichte, an ein Unternehmen im Inland als E-Rechnung (XRechnung oder ZUGFeRD-PDF) und auf Wunsch direkt per E-Mail an den Kunden. Die Schlussrechnung zieht ab, was auf die Abschläge eingegangen ist. Noch nicht dabei sind Teilrechnung, Gutschrift, Zahlungsbedingungen je Kunde und Skonto und der Empfang von E-Rechnungen.',
+    detail: 'Schlussrechnung, kumulierte Abschlagsrechnung und Storno, eine Rechnung über mehrere Regieberichte, an ein Unternehmen im Inland als E-Rechnung (XRechnung oder ZUGFeRD-PDF) und auf Wunsch direkt per E-Mail an den Kunden. Die Schlussrechnung zieht ab, was auf die Abschläge eingegangen ist. Seit 0.11.0 gelten Zahlungsziel und Skonto je Kunde, auch auf Abschlagsrechnungen, und eine festgeschriebene Rechnung lässt sich korrigieren. Noch nicht dabei sind Teilrechnung, Gutschrift und der Empfang von E-Rechnungen.',
   },
   {
     title: 'Zeiterfassung',
@@ -66,7 +66,7 @@ const areas: Area[] = [
   {
     title: 'Fristen',
     state: 'partial',
-    detail: 'Eine Fristen-Engine für alle Bereiche: Eine Frist entsteht von selbst, erinnert mit eigenem Vorlauf die zuständige Person und entfällt, wenn sich ihr Anlass erledigt hat. Gebaut sind die Wiedervorlage eines Angebots, die nächste Prüfung einer Anlage und eines Geräts, ablaufende Qualifikationen und Eintragungen im Installateurverzeichnis, der Mindestbestand im Lager, das Ende der Gewährleistung, die Frist des Kunden zur Beseitigung eines Mangels, die fällige Wartung, die Kündigungsfrist und die Rechnung eines Wartungsvertrags und die Antwort auf eine Auskunft oder Löschanfrage nach der DSGVO. Zahlungsfristen folgen.',
+    detail: 'Eine Fristen-Engine für alle Bereiche: Eine Frist entsteht von selbst, erinnert mit eigenem Vorlauf die zuständige Person und entfällt, wenn sich ihr Anlass erledigt hat. Gebaut sind die Wiedervorlage eines Angebots, die nächste Prüfung einer Anlage und eines Geräts, ablaufende Qualifikationen und Eintragungen im Installateurverzeichnis, der Mindestbestand im Lager, das Ende der Gewährleistung, die Frist des Kunden zur Beseitigung eines Mangels, die fällige Wartung, die Kündigungsfrist und die Rechnung eines Wartungsvertrags und die Antwort auf eine Auskunft oder Löschanfrage nach der DSGVO. Seit 0.11.0 entsteht am Tag nach dem Zahlungsziel einer Rechnung eine Aufgabe, der Zahlung nachzugehen.',
   },
   {
     title: 'Plantafel und Material',
