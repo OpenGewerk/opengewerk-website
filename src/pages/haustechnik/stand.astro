@@ -4,8 +4,8 @@ import AreaTable, { type Area } from '../../components/AreaTable.astro';
 import Phases, { type Phase } from '../../components/Phases.astro';
 import { LINKS } from '../../site';
 
-// What is built, per area: phase 1 as released with 0.1.0, and phase 2 as
-// released in interim releases and with 0.2.0.
+// What is built, per area: phase 1 as released with 0.1.0, phase 2 as
+// released in interim releases and with 0.2.0, and phase 3 with 0.3.0.
 const areas: Area[] = [
   {
     title: 'Fundament und Betrieb',
@@ -65,7 +65,7 @@ const areas: Area[] = [
   {
     title: 'Zähler',
     state: 'done',
-    detail: 'Messstellen mit Ständen und Verbrauch, Tausch, Stilllegung und Sperre, die Ablesung vor Ort im Rundgang und als eigene Runde.',
+    detail: 'Messstellen mit Ständen und Verbrauch, Tausch, Stilllegung und Sperre, die Ablesung vor Ort im Rundgang und als eigene Runde. Flächen an Gebäuden und Räumen, der Verbrauch je Quadratmeter und Ausreißer als Hinweis, damit ein Wasserverlust auffällt, bevor die Rechnung kommt.',
   },
   {
     title: 'Benachrichtigungen und Suche',
@@ -85,7 +85,17 @@ const areas: Area[] = [
   {
     title: 'Lager, Fremdfirmen und Verträge',
     state: 'done',
-    detail: 'Artikel, Lieferanten und Bestand, die Entnahme am Auftrag per Scan, Fremdfirmen mit Einweisung vor Ort, Verträge und Gewährleistung.',
+    detail: 'Artikel, Lieferanten und Bestand, Fahrzeuge als Lager, die Entnahme am Auftrag per Scan, Fremdfirmen mit Einweisung vor Ort, Verträge und Gewährleistung. Der Import von Artikeln aus DATANORM kommt mit Phase 4.',
+  },
+  {
+    title: 'Schlüssel und Zugänge',
+    state: 'done',
+    detail: 'Zugänge an Liegenschaften und Räumen mit versiegeltem Code, der sich nur auf Anfrage zeigt und jedes Aufdecken festhält, Schließanlagen mit Schlüsseln und Exemplaren, die Ausgabe gegen Unterschrift mit einer Quittung als PDF und die Übersicht, wer welchen Schlüssel hat.',
+  },
+  {
+    title: 'Einsatzplanung und Kosten',
+    state: 'done',
+    detail: 'Die Tafel je Bereich, wer wann welchen Rundgang und Auftrag macht, ohne Summen je Person, das Kalender-Abo für die eigenen Termine und die Kostensicht je Gebäude, Kostenstelle, Gewerk und Anlage, die ausgeliefert aus ist.',
   },
   {
     title: 'Auswertungen und Datenschutz',
@@ -120,16 +130,16 @@ const phases: Phase[] = [
   {
     number: '3',
     title: 'Schlüssel, Energie, Planung',
-    state: 'planned',
+    state: 'done',
     result:
-      'DATANORM und Fahrzeuglager, die Verwaltung von Schlüsseln, eine Energieauswertung mit Bezug zur Fläche, Einsatzplanung, ein Kalender zum Abonnieren und eine Sicht auf die Kosten. Das Tagesgeschäft läuft ohne Listen daneben.',
+      'Fahrzeuglager, die Verwaltung von Schlüsseln, eine Energieauswertung mit Bezug zur Fläche, Einsatzplanung, ein Kalender zum Abonnieren und eine Sicht auf die Kosten. Das Tagesgeschäft läuft ohne Listen daneben.',
   },
   {
     number: '4',
     title: 'Anbindungen',
     state: 'planned',
     result:
-      'Die Gebäudeleittechnik lesend, Messwerte und Zählerstände aus Dateien und Loggern, die Ausgabe an ein Energiemanagementsystem, die Übernahme aus CAFM-Connect, IFC und COBie und aus einem Regelwerksdienst und ein Zugang für Fremdfirmen. Daten fließen, ohne dass jemand sie abtippt.',
+      'Der Import von Artikeln aus DATANORM, die Gebäudeleittechnik lesend, Messwerte und Zählerstände aus Dateien und Loggern, die Ausgabe an ein Energiemanagementsystem, die Übernahme aus CAFM-Connect, IFC und COBie und aus einem Regelwerksdienst und ein Zugang für Fremdfirmen. Daten fließen, ohne dass jemand sie abtippt.',
   },
   {
     number: '5',
@@ -163,8 +173,8 @@ const phases: Phase[] = [
         15.10.2026 erschienen. Damit hat dort der Parallelbetrieb neben der bisherigen
         Anwendung begonnen. Phase 2 ist als Fassung 0.2.0 am 21.10.2026 erschienen, und
         der Pilotbetrieb hat seine bisherige Anwendung inzwischen abgeschaltet; er
-        arbeitet nur noch mit OpenGewerk Haustechnik. Die neueste Fassung ist 0.2.8 vom
-        30.11.2026.
+        arbeitet nur noch mit OpenGewerk Haustechnik. Phase 3 mit Schlüsseln, Energie
+        und Einsatzplanung ist als Fassung 0.3.0 am 14.12.2026 erschienen.
       </p>
     </div>
   </section>
@@ -177,7 +187,7 @@ const phases: Phase[] = [
         caption="Bereiche von OpenGewerk Haustechnik mit ihrem Entwicklungsstand"
       />
       <p class="muted">
-        Stand dieser Seite: 30.11.2026, Fassung 0.2.8. Jede Fassung liegt mit ihrem Paket und ihren
+        Stand dieser Seite: 14.12.2026, Fassung 0.3.0. Jede Fassung liegt mit ihrem Paket und ihren
         Änderungen auf der{' '}
         <a href={LINKS.haustechnik + '/releases'} rel="noopener">Release-Seite</a>. Die
         Arbeit selbst liegt offen als{' '}
