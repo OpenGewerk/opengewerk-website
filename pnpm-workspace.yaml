@@ -2,9 +2,10 @@
 
 # pnpm does not run install scripts of foreign packages by itself. That is the
 # guard against a package that does something other than installing while it
-# installs. esbuild arrives through Astro and does not need its script: its
-# binary sits in an optional package per platform. Saying no explicitly rather
-# than leaving it unanswered, because an unanswered one fails the install.
+# installs. esbuild is not in the tree now, Vite 8 only names it as an optional
+# peer. Should it come back, it does not need its script: its binary sits in an
+# optional package per platform. Saying no explicitly rather than leaving it
+# unanswered, because an unanswered one fails the install.
 allowBuilds:
   esbuild: false
 
@@ -12,5 +13,10 @@ allowBuilds:
 # three known advisories fixed in 8.1.0 (#74). The site runs no SVG through
 # svgo, its logo and icon sit in public/, so the build does not reach that code
 # either way. Drop this once svgo itself asks for css-what 8.
+#
+# The same for css-select (#84): svgo asks for ^6, which brings domutils 3 with
+# six known advisories fixed in 4.1.0. css-select 7 is the first that takes
+# domutils 4. Drop this once svgo itself asks for css-select 7.
 overrides:
   css-what: 8.1.0
+  css-select: 7.0.0
