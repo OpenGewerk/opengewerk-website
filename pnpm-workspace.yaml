@@ -2,9 +2,10 @@
 
 # pnpm does not run install scripts of foreign packages by itself. That is the
 # guard against a package that does something other than installing while it
-# installs. esbuild arrives through Astro and does not need its script: its
-# binary sits in an optional package per platform. Saying no explicitly rather
-# than leaving it unanswered, because an unanswered one fails the install.
+# installs. esbuild is not in the tree now, Vite 8 only names it as an optional
+# peer. Should it come back, it does not need its script: its binary sits in an
+# optional package per platform. Saying no explicitly rather than leaving it
+# unanswered, because an unanswered one fails the install.
 allowBuilds:
   esbuild: false
 
