@@ -246,10 +246,9 @@ jobs:
     name: Typen, Bau und Verweise
     runs-on: ubuntu-latest
     steps:
-      # The two jobs above are the shared check that runs in all four
-      # repositories, byte for byte the same everywhere. They stay on their
-      # action versions until all four are bumped together; this job is new
-      # here and starts on the current ones.
+      # The two jobs above check the same rules as their counterparts in the
+      # other repositories. Dependabot moves the versions of their actions in
+      # each repository on its own.
       #
       # The full history, because the build reads from it when each page last
       # changed. A shallow clone would hand every page the date of this commit.
