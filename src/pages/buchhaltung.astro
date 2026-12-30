@@ -31,7 +31,7 @@ const stages = [
 
 <Page
   title="Buchhaltung in OpenGewerk: GoBD, E-Rechnung, Journal"
-  description="Jede Rechnung bucht beim Festschreiben ins Journal, seit 0.11.0 mit offenen Posten und Mahnwesen. Geplant sind EÜR, Voranmeldung und Bilanz."
+  description="Eingangsrechnungen, Kontoauszug und Kassenbuch buchen ins Journal, daraus rechnen EÜR, Voranmeldung und BWA. Geplant sind Anlagen und Bilanz."
   breadcrumb="Buchhaltung"
   parent={{ name: 'Handwerkersoftware', path: '/funktionen/' }}
 >
@@ -60,8 +60,20 @@ const stages = [
           storniert ist; eine Zahlung verteilt sich auf die offenen Rechnungen eines
           Kunden, und was übrig bleibt, wird sein Guthaben. Das Mahnwesen schlägt
           überfällige Rechnungen vor und verlangt im Verzug Zinsen nach § 288 BGB, dazu
-          kommen Zahlungsziel und Skonto je Kunde und die Rechnungskorrektur. Der
-          Abschluss fehlt noch. Von der ersten Stufe stehen Angebot,
+          kommen Zahlungsziel und Skonto je Kunde und die Rechnungskorrektur.
+        </p>
+        <p>
+          Seit 0.12.0 vom 30.12.2026 kommen E-Rechnungen von Lieferanten herein, werden
+          geprüft, freigegeben und bezahlt. Das Kassenbuch führt jede Bewegung von
+          Bargeld, und der Kontoauszug wird mit einem Vorschlag zu jedem Umsatz
+          eingelesen. Aus diesen Buchungen rechnen Umsatzsteuer-Voranmeldung, EÜR und
+          BWA. Voranmeldung und EÜR sind eine Vorschau, abgegeben wird in ELSTER. Der
+          Monat geht als Datei an die Lohnabrechnung, etwa an DATEV. Es fehlen noch die
+          Anlagenbuchhaltung, der Export der Bücher für die Kanzlei und die
+          Betriebsprüfung, Bilanz und GuV.
+        </p>
+        <p>
+          Von der ersten Stufe stehen Angebot,
           Auftragsbestätigung, Regiebericht, Abschlags- und Schlussrechnung, die
           Rechnung über mehrere Regieberichte und Storno, als PDF und als E-Rechnung.
           An einer Abschlagsrechnung wird erfasst, was darauf eingegangen ist, und die
@@ -138,7 +150,8 @@ const stages = [
             Jede XRechnung wird vor dem Speichern gegen das XML-Schema geprüft, und
             Musterrechnungen laufen bei jeder Änderung gegen den Validator der KoSIT und
             gegen Mustang. Auf Wunsch geht die Rechnung direkt per E-Mail an den Kunden.
-            Der Empfang eingehender E-Rechnungen kommt mit Phase 3 dazu.
+            Seit 0.12.0 nimmt OpenGewerk auch E-Rechnungen von Lieferanten an, prüft sie
+            und zeigt sie lesbar.
           </p>
         </article>
 
@@ -157,14 +170,16 @@ const stages = [
         </article>
 
         <article class="card stack">
-          <h2>Geplant: Der Steuerberater arbeitet mit</h2>
+          <h2>Der Steuerberater arbeitet mit</h2>
           <p>
-            Die Kanzlei soll einen begrenzten Zugriff auf die Instanz bekommen: abgestufte Rechte, ein Zugriffslog, Rückfragen
-            direkt am Beleg und Buchungsvorschläge, die der Betrieb freigibt.
+            Seit 0.12.0 kann der Betrieb seiner Kanzlei einen eigenen Zugang geben. Sie
+            liest die Bücher, ändert nichts und fragt direkt am Beleg nach, und jeder
+            Zugriff steht in einem Protokoll. Buchungsvorschläge, die der Betrieb
+            freigibt, sind geplant.
           </p>
           <p>
-            <a href={LINKS.kanzlei} rel="noopener">Zum Kanzlei-Hub</a>, der alle
-            Mandanten eines Beraters in einer Anwendung bündelt.
+            Ebenfalls geplant ist der <a href={LINKS.kanzlei} rel="noopener">Kanzlei-Hub</a>,
+            der alle Mandanten eines Beraters in einer Anwendung bündelt.
           </p>
         </article>
       </div>
